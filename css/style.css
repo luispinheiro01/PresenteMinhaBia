@@ -1,0 +1,102 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: linear-gradient(135deg, #1a0a1a 0%, #2d0a2d 100%);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+}
+
+.sessao{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.1) 0%, rgba(219, 112, 147, 0.1) 100%);
+    background-image: url('../assets/kiss.gif');
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(10px);
+    padding: 6rem;
+    border-radius: 25px;
+    color: #2d2d2d;
+    border: 2px solid rgba(255, 182, 193, 0.3);
+    box-shadow: 0 20px 60px rgba(219, 112, 147, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+label{
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d2d2d;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.5px;
+}
+
+input::placeholder{
+    text-align: center;
+    color: #999;
+}
+
+input{
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 2px solid rgba(255, 182, 193, 0.6);
+    font-family: 'Montserrat', sans-serif;
+    background-color: rgba(255, 255, 255, 0.95);
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(219, 112, 147, 0.2);
+}
+
+input:focus{
+    outline: none;
+    border-color: #db7093;
+    box-shadow: 0 4px 20px rgba(219, 112, 147, 0.5);
+    transform: translateY(-2px);
+}
+
+input:hover{
+    border-color: #ff69b4;
+}
+
+.btnIncial{
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(135deg, #ff69b4 0%, #db7093 100%);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btnIncial:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 105, 180, 0.6);
+    background: linear-gradient(135deg, #ff85c0 0%, #e566a0 100%);
+}
+
+.btnIncial:active{
+    transform: translateY(-1px);
+}
+
+a{
+    color: white;
+    text-decoration:none ;
+}

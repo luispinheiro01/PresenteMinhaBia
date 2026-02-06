@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surpresa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>  
+    <audio id="bgMusic" autoplay muted loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clickSound">
+        <source src="click.mp3" type="audio/mpeg">
+    </audio>
+    <div style="text-align: center; padding: 20px;">
+        <button onclick="document.getElementById('bgMusic').muted = !document.getElementById('bgMusic').muted" style="padding: 8px 15px; background: #ff69b4; color: white; border: none; border-radius: 20px; cursor: pointer; font-family: 'Montserrat', sans-serif;">🔊 Ativar Som</button>
+    </div>
+    <section id="formulario">
+        <div class="sessao">
+            <form id="formLogin" onsubmit="validarLogin(event)">
+
+            <label for="usuario">Digital o Usuário</label>
+            <input type="text" id="usuario" placeholder="digite o usuário" required>
+            
+            <label for="senha">Digite Sua Senha</label>
+            <input type="password" id="senha" placeholder="digite a senha" required>
+            
+            <div id="msgErro" style="color: #ff69b4; font-weight: 600; margin: 10px 0; min-height: 20px; text-align: center; font-size: 13px; display: none;"></div>
+                <button type="submit" class="btnIncial">Entrar</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        function validarLogin(event) {
+            event.preventDefault();
+            
+            const usuarioInput = document.getElementById('usuario').value.trim();
+            const senhaInput = document.getElementById('senha').value;
+            const msgErro = document.getElementById('msgErro');
+            
+            // Dados corretos
+            const usuarioCorreto = 'Bia21-02';
+            const senhaCorreta = 'DonaFOMO-2029';
+            
+            if (usuarioInput === usuarioCorreto && senhaInput === senhaCorreta) {
+                // Login correto
+                msgErro.style.display = 'none';
+                playClickSound();
+            } else {
+                // Login incorreto
+                msgErro.style.display = 'block';
+                msgErro.textContent = '❌ Usuário ou senha incorretos!';
+                msgErro.style.animation = 'shake 0.4s ease';
+                setTimeout(() => {
+                    msgErro.style.animation = 'none';
+                }, 400);
+            }
+        }
+        
+        function playClickSound() {
+            const bgMusic = document.getElementById('bgMusic');
+            const clickSound = document.getElementById('clickSound');
+            
+            clickSound.currentTime = 0;
+            clickSound.play();
+            
+            bgMusic.muted = false;
+            bgMusic.play();
+            
+            // Redirecionar após tocar o som
+            setTimeout(() => {
+                window.location.href = 'surprise.html';
+            }, 500);
+        }
+
+        // Animação shake
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

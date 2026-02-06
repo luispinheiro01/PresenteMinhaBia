@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossas Memórias 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/surpresa.css">n
+</head>
+
+<body>
+    <audio id="bgMusic" autoplay loop>
+        <source src="click.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h1 class="titulo">💕 Nossas Memórias 💕</h1>
+
+        <div class="carrossel">
+            <div class="wrapper-foto">
+                <img id="fotoAtual" class="foto-principal" src="" alt="Foto">
+                <div class="overlay-zoom">🔍 Clique para ampliar</div>
+            </div>
+
+            <div class="controles">
+                <button class="btn-controle" onclick="anterior()">← Anterior</button>
+                <div class="contador"><span id="numAtual">1</span> / 18</div>
+                <button class="btn-controle" onclick="proxima()">Próxima →</button>
+            </div>
+
+            <div class="galeria-miniaturas" id="miniaturas"></div>
+        </div>
+
+        <!-- Seção da Carta -->
+        <div class="secao-carta">
+            <div class="carta-conteiner">
+                <h2 class="carta-titulo">Uma Mensagem do Coração</h2>
+                <div class="carta-texto">
+                    <p>Minha princesa, compartilhar a vida com você é o meu maior presente. Sei que a distância tenta nos desafiar, mas o nosso amor é muito maior que qualquer fuso horário ou fronteira. Quando penso que tenho você ao meu lado, desistir nunca é uma opção; pelo contrário, cada quilômetro só me dá mais certeza de que quero viver para sempre com você.</p>
+                    <br>
+                    <p>Estou contando os segundos para o dia 21, para finalmente te ter nos meus braços de novo! Sei que depois do meu aniversário você precisará partir para continuar seus sonhos até 2029, mas não importa quantas idas e vindas o mundo nos imponha: meu coração estará sempre onde você estiver.</p>
+                    <br>
+                    <p>Sinto muito a sua falta todos os dias, mas sigo firme porque sei que o que estamos construindo é eterno. Eu te amo demais, meu amor, e você pode contar comigo para absolutamente tudo neste mundo, hoje e em todos os anos que virão!</p>
+                </div>
+                <div class="carta-assinatura">
+                    Com todo o meu amor ❤️<br>
+                    Seu eterno
+                </div>
+                <div class="carta-coracao">💕</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar" onclick="fecharModal()">&times;</span>
+            <img id="modalImagem" class="modal-imagem" src="" alt="Foto Ampliada">
+            <div class="modal-texto">
+                <p id="modalNumero"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let fotoAtual = 1;
+        const totalFotos = 18;
+
+        function carregarFotos() {
+            const container = document.getElementById('miniaturas');
+            container.innerHTML = '';
+            
+            for (let i = 1; i <= totalFotos; i++) {
+                const img = document.createElement('img');
+                img.src = `assets/foto${i}.PNG`;
+                img.alt = `Foto ${i}`;
+                img.className = 'miniatura';
+                if (i === 1) img.classList.add('ativa');
+                img.onclick = () => irParaFoto(i);
+                container.appendChild(img);
+            }
+            
+            atualizarFoto();
+        }
+
+        function atualizarFoto() {
+            document.getElementById('fotoAtual').src = `assets/foto${fotoAtual}.PNG`;
+            document.getElementById('numAtual').textContent = fotoAtual;
+            
+            // Atualizar miniaturas
+            document.querySelectorAll('.miniatura').forEach((img, index) => {
+                img.classList.remove('ativa');
+                if (index + 1 === fotoAtual) {
+                    img.classList.add('ativa');
+                }
+            });
+        }
+
+        function proxima() {
+            fotoAtual = fotoAtual === totalFotos ? 1 : fotoAtual + 1;
+            atualizarFoto();
+        }
+
+        function anterior() {
+            fotoAtual = fotoAtual === 1 ? totalFotos : fotoAtual - 1;
+            atualizarFoto();
+        }
+
+        function irParaFoto(numero) {
+            fotoAtual = numero;
+            atualizarFoto();
+        }
+
+        function abrirModal() {
+            const modal = document.getElementById('modal');
+            document.getElementById('modalImagem').src = `assets/foto${fotoAtual}.PNG`;
+            document.getElementById('modalNumero').textContent = `Foto ${fotoAtual}`;
+            modal.style.display = 'block';
+        }
+
+        function fecharModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Fechar modal ao clicar fora da imagem
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Teclas de navegação
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') anterior();
+            if (e.key === 'ArrowRight') proxima();
+            if (e.key === 'Escape') fecharModal();
+        });
+
+        // Carregar tudo ao iniciar
+        carregarFotos();
+
+        // Adicionar evento de clique à foto principal
+        document.getElementById('fotoAtual').addEventListener('click', abrirModal);
+    </script>
+</body>
+
+
+
+
+
+
+
+
+</body>
+
+</html>
