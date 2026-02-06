@@ -67,10 +67,10 @@
             const clickSound = document.getElementById('clickSound');
             
             clickSound.currentTime = 0;
-            clickSound.play();
+            clickSound.play().catch(err => console.log('Som:', err));
             
             bgMusic.muted = false;
-            bgMusic.play();
+            bgMusic.play().catch(err => console.log('Música:', err));
             
             // Redirecionar após tocar o som
             setTimeout(() => {

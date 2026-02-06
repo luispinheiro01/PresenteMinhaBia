@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Nossas Memórias 💕</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,9 +14,14 @@
 </head>
 
 <body>
-    <audio id="bgMusic" autoplay loop>
-        <source src="click.mp3" type="audio/mpeg">
+    <audio id="bgMusic" loop muted playsinline>
+        <source src="song.mp3" type="audio/mpeg">
     </audio>
+
+    <!-- Botão flutuante de música -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 999;">
+        <button onclick="toggleMusic()" id="btnMusica" style="padding: 12px 20px; background: linear-gradient(135deg, #ff69b4 0%, #db7093 100%); color: white; border: none; border-radius: 25px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); text-transform: uppercase; letter-spacing: 1px;" onmouseover="this.style.transform='translateY(-3px); this.style.boxShadow='0 15px 40px rgba(255, 105, 180, 0.5)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(255, 105, 180, 0.4)';"></button>
+    </div>
 
     <div class="container">
         <h1 class="titulo">💕 Nossas Memórias 💕</h1>
@@ -145,6 +152,56 @@
 
         // Adicionar evento de clique à foto principal
         document.getElementById('fotoAtual').addEventListener('click', abrirModal);
+
+        // Controle de música
+        let musicaAtiva = false;
+        const btnMusica = document.getElementById('btnMusica');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Atualizar botão inicialmente
+        atualizarBotaoMusica();
+
+        function toggleMusic() {
+            musicaAtiva = !musicaAtiva;
+            
+            if (musicaAtiva) {
+                bgMusic.muted = false;
+                bgMusic.play().catch(err => {
+                    console.log('Erro ao tocar música:', err);
+                    musicaAtiva = false;
+                    atualizarBotaoMusica();
+                });
+            } else {
+                bgMusic.pause();
+                bgMusic.muted = true;
+            }
+            
+            atualizarBotaoMusica();
+        }
+
+        function atualizarBotaoMusica() {
+            if (musicaAtiva) {
+                btnMusica.textContent = '🔊 Música Ligada';
+                btnMusica.style.background = 'linear-gradient(135deg, #ff85c0 0%, #e566a0 100%)';
+            } else {
+                btnMusica.textContent = '🔇 Música Desligada';
+                btnMusica.style.background = 'linear-gradient(135deg, #db7093 0%, #c85080 100%)';
+            }
+        }
+
+        // Tentar reproduzir ao carregar (para dispositivos que permitem)
+        window.addEventListener('click', function iniciarMusica() {
+            if (!musicaAtiva) {
+                bgMusic.muted = false;
+                bgMusic.play().then(() => {
+                    musicaAtiva = true;
+                    atualizarBotaoMusica();
+                }).catch(err => {
+                    console.log('Áudio ainda requer interação manual');
+                });
+            }
+            window.removeEventListener('click', iniciarMusica);
+        });
     </script>
 </body>
 
